@@ -2,7 +2,7 @@ Welcome to the Study wiki!
 
 -----
 
-# [[C++]]
+# [C++](https://github.com/icysword/Study/wiki/Home/Cpp)
 
 ## 커밋
 
