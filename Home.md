@@ -2,7 +2,7 @@ Welcome to the Study wiki!
 
 -----
 
-# 프로젝트
+# [[C++]]
 
 ## 커밋
 
