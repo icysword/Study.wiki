@@ -21,8 +21,15 @@ Task 여러개를 동시에 수행하게 하더라도 각각의 task를 덩어�
 
 2개의 tak를 수행하는 경우, 각각의 task는 10개의 chunk로 분리하여 수행한다고 가정했을 경우 `Dual-core CPU`에서는 각각의 core가 task를 하나씩 맡아서 수행이 가능합니다.  
 하지만 `Single-core CPU`에서는 task를 chunk단위로 번갈아 가면서 수행합니다.  
+
+![그림 1.1](https://github.com/icysword/Study/wiki/cpp/ConcurrencyInAction/image/CiA_1.1.png) 
+
 task 간에 전환하는 과정을 `context switching`이라 합니다.
 `context switching`을 할때마다 CPU상의 register 상태 (instruction pointer 등...)에 대한 정보를 어딘가에 저장하고 다시 읽어오는 등의 별도 작업 overhead가 발생합니다.  
 
 여러 task를 concurrency하게 수행시 `hardware thread` 개수를 고려하는 것이 좋습니다.  
 예를 들어 `Dual-core CPU`에서 4개의 task를 수행하게되면 다음 그림과 같이 `context switching`이 발생합니다.  
+
+![그림 1.2](https://github.com/icysword/Study/wiki/cpp/ConcurrencyInAction/image/CiA_1.2.png)  
+
+
