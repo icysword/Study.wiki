@@ -47,7 +47,7 @@ Concurrency에 대한 접근도 기본적으로 2가지가 있습니다. 각각�
 예를 들면 Web Browser 와 Word Processor를 동시에 띄워놓고 사용하는 경우 같은 것입니다.  
 이 경우 각각의 Process 간에 공유할 data에 대해서는 interprocess communication channel을 이용해야 합니다. (signal, socket, file, pipe 등...). 
 
- - 그림 1.3 참조.  
+![그림 1.2](https://github.com/icysword/Study/wiki/cpp/ConcurrencyInAction/image/CiA_1.3.png)  
 
 이 방법의 단점은 data 공유를 위한 방법들이 복잡하면서 느립니다.  
 하지만 장점도 있습니다. process간의 data는 서로 영향을 받지 않으므로 thread 간의 data보다 안전하게 관리가 가능합니다.  
@@ -58,6 +58,8 @@ Concurrency에 대한 접근도 기본적으로 2가지가 있습니다. 각각�
 또 다른 방법으로 single process에서 multiple thread를 실행시키는 concurrency 방법도 있습니다. Thread는 가벼운 Process라고 생각히시면 됩니다. 각각의 thread 는 독립적으로 동작합니다. 하지만 같은 Process안의 thread 들은 같은 address 공간안에 있으며, 대부분의 data들을 서로 공유하게 됩니다. 그로 인하여 thread 간의 data 관리가 어려우며 충돌 상황이 발생 할 수 있습니다.  
 그림 1.4는 같은 메모리를 공유하는 2개의 thread를 설명해줍니다.  
 같은 메모리 공간안에서 data 보호 수단 없이 사용하려면 그것을 관리하는 것이 multiple process보다는 많은 노력이 필요합니다. 하지만 서로 data를 공유하기는 더 쉽습니다. 여기에 대한 가이드라인은 있으며 이러한 문제들이 극복할수 없는 문제는 아닙니다.  
+
+![그림 1.2](https://github.com/icysword/Study/wiki/cpp/ConcurrencyInAction/image/CiA_1.4.png)  
 
 ###1.2 Concurreny를 왜 사용할까 ?  
 
