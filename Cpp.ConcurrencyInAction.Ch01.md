@@ -32,20 +32,19 @@ task 간에 전환하는 과정을 `context switching`이라 합니다.
 
 ![그림 1.2](https://github.com/icysword/Study/wiki/cpp/ConcurrencyInAction/image/CiA_1.2.png)  
 
-
 ####1.1.2 Concurrency로의 접근
 
 2명의 개발자를 서로 다른 방에서 작업시킬 경우 서로 방해받지 않고 집중해서 작업이 가능하지만, 서로 얘기할게 있을 경우 직접하지 못합니다. 그리고 2개의 방을 관리해야 하며 필요한 업무 메뉴얼이나 각종 비품들을 2개씩 준비해야 합니다.  
 반면 2명을 한 방에서 같이 작업시킬 경우 얘기할게 있으면 그 자리에서 바로 얘기도 가능하고, 화이트보드 같은 것을 이용해서 공유도 가능합니다. 업무 메뉴얼이나 비품 같은것도 하나씩만 있으면 되고, 사무실도 1개만 관리하면 됩니다. 하지만, 서로의 작업 소음 같은게 방해가 되어 업무의 집중도가 떨어 질 수 있으며, 1개밖에 없는 물건을 같이 쓰면서 어느 한쪽이 기다려야만 하는 상황도 발생합니다.  
-Concurrency에 대한 접근도 기본적으로 2가지가 있습니다. 각각의 개발자를 thread로 보면 되고, 사무실을 process로 보면 됩니다. 첫번째 경우는 multiple single-threaded processes 이며, 두번째는 multiple thread in a single process 입니다.  
+`Concurrency`에 대한 접근도 기본적으로 2가지가 있습니다. 각각의 개발자를 `thread`로 보면 되고, 사무실을 `process`로 보면 됩니다. 첫번째 경우는 `multiple single-threaded processes` 이며, 두번째는 `multiple thread in a single process` 입니다.  
 이 둘의 기본적인 원리는 같습니다.  
 이 두가지 방법을 적절히 섞어 가면서 concurrency 프로그램을 이용 할줄 알아야 합니다.  
 
 #####- Multiple process 간의 Concurrency
 
-첫번째 방법은 application을 여러개의 독립된 single-thread의 process로 나누어서 동시에 실행시키는 방법입니다.  
+첫번째 방법은 application을 여러개의 독립된 `single-thread의 process`로 나누어서 동시에 실행시키는 방법입니다.  
 예를 들면 Web Browser 와 Word Processor를 동시에 띄워놓고 사용하는 경우 같은 것입니다.  
-이 경우 각각의 Process 간에 공유할 data에 대해서는 interprocess communication channel을 이용해야 합니다. (signal, socket, file, pipe 등...). 
+이 경우 각각의 Process 간에 공유할 data에 대해서는 `interprocess communication channel`을 이용해야 합니다. (signal, socket, file, pipe 등...). 
 
 ![그림 1.2](https://github.com/icysword/Study/wiki/cpp/ConcurrencyInAction/image/CiA_1.3.png)  
 
@@ -55,7 +54,7 @@ Concurrency에 대한 접근도 기본적으로 2가지가 있습니다. 각각�
 
 #####- Multiple thread 간의 Concurrency  
 
-또 다른 방법으로 single process에서 multiple thread를 실행시키는 concurrency 방법도 있습니다. Thread는 가벼운 Process라고 생각히시면 됩니다. 각각의 thread 는 독립적으로 동작합니다. 하지만 같은 Process안의 thread 들은 같은 address 공간안에 있으며, 대부분의 data들을 서로 공유하게 됩니다. 그로 인하여 thread 간의 data 관리가 어려우며 충돌 상황이 발생 할 수 있습니다.  
+또 다른 방법으로 `single process에서 multiple thread`를 실행시키는 concurrency 방법도 있습니다. Thread는 가벼운 Process라고 생각히시면 됩니다. 각각의 thread 는 독립적으로 동작합니다. 하지만 같은 Process안의 thread 들은 같은 address 공간안에 있으며, 대부분의 data들을 서로 공유하게 됩니다. 그로 인하여 thread 간의 data 관리가 어려우며 충돌 상황이 발생 할 수 있습니다.  
 그림 1.4는 같은 메모리를 공유하는 2개의 thread를 설명해줍니다.  
 같은 메모리 공간안에서 data 보호 수단 없이 사용하려면 그것을 관리하는 것이 multiple process보다는 많은 노력이 필요합니다. 하지만 서로 data를 공유하기는 더 쉽습니다. 여기에 대한 가이드라인은 있으며 이러한 문제들이 극복할수 없는 문제는 아닙니다.  
 
@@ -63,7 +62,7 @@ Concurrency에 대한 접근도 기본적으로 2가지가 있습니다. 각각�
 
 ###1.2 Concurreny를 왜 사용할까 ?  
 
-Application에서 Concurrency를 사용하는데는 크게 2가지 이유가 있습니다. 관심의 분리 와 성능상의 문제가 그 이유 입니다.  
+Application에서 Concurrency를 사용하는데는 크게 2가지 이유가 있습니다. `관심의 분리` 와 `성능상의 문제`가 그 이유 입니다.  
 
 ####1.2.1 관심의 분리를 위해 Concurrency를 사용  
 
@@ -78,8 +77,8 @@ DVD Player Application을 예로 들자면 계속해서 disc에서 data를 읽�
 Multiprocessor 시스템은 예전에는 슈퍼컴퓨터나 고사양 서버 시스템 등에만 사용되었지만, 최근에는 일반 PC에서도 single core 보다는 multicore가 많이 사용되어집니다.  
 각각의 core의 속도가 더이상 많이 빨라지지 않고 대신 여러개의 core를 동시에 수행 할 수 있도록 설계되어져 있습니다.  
 과거에는 프로그래머가 software를 개발하면, 나중에 더 빠른 process가 나오면 그만큼 software 성능도 같이 향상되었습니다.  
-하지만 지금은 Herb Sutter가 말했듯이 "공짜 점심은 끝났습니다."  
- software가 더 빠른 성능을 내려면 동시에 여러개의 작업들이 수행되도록 설계해야 합니다.  
+하지만 지금은` Herb Sutter`가 말했듯이 `"공짜 점심은 끝났습니다."`  
+software가 더 빠른 성능을 내려면 동시에 여러개의 작업들이 수행되도록 설계해야 합니다.  
 
 Concurrency를 이용하여 성능향상을 시키는데는 2가지 방법이 있습니다.  
 첫번째는 1개의 task를 여러개로 분리하여 병렬로 실행하여 전체 수행시간을 줄이는 방법이 있습니다.  
@@ -87,13 +86,13 @@ Concurrency를 이용하여 성능향상을 시키는데는 2가지 방법이 �
 
 이렇게 작업을 분리하는대는 2가지 방법이 있습니다.  
 
-하나는 각각의 작업별로 분리하는 것입니다. 이것을 task parallelism 이라 합니다. 서로 다른 알고리즘으로 수행되도록 thread로 분리하는 방법입니다.  
+1. 각각의 작업별로 분리하는 것입니다. 이것을 `task parallelism` 이라 합니다. 서로 다른 알고리즘으로 수행되도록 thread로 분리하는 방법입니다.  
 
-다른 한가지는 data를 분리하는 방법입니다. 이것을 data parallelism 이라 합니다. 각각의 thread들이 다른 data를 가지고 같은 알고리즘으로 동작하는 방법입니다.  
+2. data를 분리하는 방법입니다. 이것을 `data parallelism` 이라 합니다. 각각의 thread들이 다른 data를 가지고 같은 알고리즘으로 동작하는 방법입니다.  
 
-쉽게 병렬화가 되는 알고리즘을 처치 곤란 병렬 (embarrassingly parallel) 이라고 부릅니다.  
+쉽게 병렬화가 되는 알고리즘을 `처치 곤란 병렬 (embarrassingly parallel)` 이라고 부릅니다.  
 이게 나쁜 의미의 처치 곤란이 아니라 갑자기 많은 부를 가졌을 경우의 처치 곤란할 정도의 많은 돈이 있다는 그런 뉘앙스라고 합니다.  
-naturally parallel 또는 conveniently concurrent 라고 부르기도 합니다.  
+`naturally parallel` 또는 `conveniently concurrent` 라고 부르기도 합니다.  
 이건 Scalability 능력이 좋은 알고리즘이라서, 사용가능한 hardware thread 가 늘어나면, 알고리즘의 병렬화도 그만큼 늘어납니다.  
 "백지장도 맞들면 낫다." 라는 속담과 완벽하게 맞아 떨어지는 방식입니다.  
 task를 고정된 수의 병렬화로 나눈 (scalable하지 않은) 알고리즘은 처치곤란 알고리즘이 아닙니다.  
@@ -107,54 +106,54 @@ task를 고정된 수의 병렬화로 나눈 (scalable하지 않은) 알고리�
 ####1.2.3 Concurrency를 사용하면 안될 때
 
 Concurrency를 사용하면 안될 때를 아는 것은 언제 사용해야 하는가 만큼이나 중요합니다.  
-기본적으로 Concurrency를 사용하면 안되는 유일한 이유는 사용해도 별 이익이 없는 경우입니다.  
+기본적으로 Concurrency를 사용하면 안되는 유일한 이유는 `사용해도 별 이익이 없는 경우`입니다.  
  Concurrency를 사용한 Code는 대부분 이해하기가 어렵기 때문에 작성 및 유지보수가 훨씬 복잡합니다.  
 그리고 bug를 유발할 가능성도 더 커지며, bug를 잡는것 또한 더 힘듭니다.
 멀티쓰레드를 위한 추가 개발 시간과 그 유지보수의 추가 비용보다 성능 이익이 충분히 크지 않다면 Concurrency를 사용하는 의미가 크게 없습니다.  
 
 그리고 예상한 만큼 성능향상이 나지 않을 수도 있다는 것을 고려해야 합니다.  
  Thread를 생성하고 수행하는데는 오버해드가 발생합니다.  
-OS의 스케줄러에서 thread 실행을 위하여 커널 리소스 및 stack 공간을 할당하고 thread 간의 context switching을 할때마다 자원들을 save & load 하는 과정이 필요합니다.  
+OS의 스케줄러에서 thread 실행을 위하여 커널 리소스 및 stack 공간을 할당하고 thread 간의 `context switching`을 할때마다 자원들을 save & load 하는 과정이 필요합니다.  
 또한 thread는 한정된 자원입니다. 너무 많은 thread를 생성하게 되면 시스템 전체를 느리게 할 수도 있습니다.  
 각각의 thread는 별도의 메모리 공간을 할당 받게 되므로 사용가능한 메모리를 많이 소비하게 됩니다.  
 32bit 환경에서는 메모리 최대 한도가 4GB라서 더더욱 조심해야 합니다.  
- 64bit에서는 메모리 주소상의 제한은 없지만 하드웨어 상으로 메모리는 제한된 자원이므로 관리가 중요합니다.  
+64bit에서는 메모리 주소상의 제한은 없지만 하드웨어 상으로 메모리는 제한된 자원이므로 관리가 중요합니다.  
 Thread pool을 이용하여 관리하면 어느 정도 해결이 가능하지만, 이 세상에 만능 특효약은 없습니다. (silver bullet)
 Client/Server application에서 Server에서 client의 접속을 각각의 thread로 서비스를 제공한다면, 접속자수가 적을 때는 상관이 없지만, 접속자가 많아지면 server의 자원은 금방 고갈될 것입니다.  
 
- 이 경우 thread pool을 이용하여 최적화된 성능을 보장 할 수 있는데 뒤에서 설명 드리겠습니다. (챕터 9)
+이 경우 thread pool을 이용하여 최적화된 성능을 보장 할 수 있는데 뒤에서 설명 드리겠습니다. (챕터 9)
 
 성능 향상을 위한 Concurrency의 사용은 다른 최적화 전략과 유사합니다.  
 성능을 향상 시켜주지만, code를 복잡게 하고, 버그를 유발할 가능성을 크게 합니다.  
 따라서 성능 향상이 중요한 application에서는 충분히 고려를 해서 도입을 해야 합니다.  
-물론 편리성을 위해서 UI와 background에서 진행되어야 할 작업을 분리하는 것에도 multithread 디자인을 사용하면 유용합니다.  
+물론 편리성을 위해서 UI와 background에서 진행되어야 할 작업을 분리하는 것에도 multi-thread 디자인을 사용하면 유용합니다.  
 
-###1.3 C++ 에서의 Concurrency 와 multithreading
+###1.3 C++ 에서의 Concurrency 와 multi-threading
 
-C++11에서는 표준화된 multithreading 을 제공해 주므로, 이제 더이상 특정 플랫폼에 의존적인 multithread code를 작성할 필요가 없습니다.  
-어떻게 C++ thread library가 표준으로 정해졌는지를 알기 위해서 그 동안 C++에서의 multithread의 역사를 한번 살표 보도록 하겠습니다.  
+C++11에서는 표준화된 multi-threading 을 제공해 주므로, 이제 더이상 특정 플랫폼에 의존적인 multi-thread code를 작성할 필요가 없습니다.  
+어떻게 C++ thread library가 표준으로 정해졌는지를 알기 위해서 그 동안 C++에서의 multi-thread의 역사를 한번 살표 보도록 하겠습니다.  
 
-####1.3.1 C++에서의 multithread 역사
+####1.3.1 C++에서의 multi-thread 역사
 
 C++98 표준에서는 thread 사용에 대해서 고려하지 않고 sequential code에 대한 요소만을 고려하였습니다.  
-뿐만 아니라 메모리 모델이 공식적으로 정의되지 않아서 C++98 표준안과는 별게로 multithread 관련 요소들을 compiler 별로 정의해야만 했습니다.  
-그래서 플랫폼 별로 각각 다른 multithread 기능 사용이 가능한 API들을 생성하였습니다.  
-그러다 MFC, Boost, ACE 등에서 플랫폼 별 API를 래핑하여 multithread 사용을 좀 더 편리하게 사용할수 있도록 제공해주는 작업을 진행했습니다.  
-각 library의 세부 사항은 달랐지만, 사용법에 대해서는 유사한 점이 많았습니다. 특히 mutex 와 lock 관련하여서는 RAII (Resource Acquisition Is Initialization) 기법을 사용하여 좀 더 편리하게 사용할 수 있도록 하였습니다.  
+뿐만 아니라 메모리 모델이 공식적으로 정의되지 않아서 C++98 표준안과는 별게로 multi-thread 관련 요소들을 compiler 별로 정의해야만 했습니다.  
+그래서 플랫폼 별로 각각 다른 multi-thread 기능 사용이 가능한 API들을 생성하였습니다.  
+그러다 MFC, Boost, ACE 등에서 플랫폼 별 API를 래핑하여 multi-thread 사용을 좀 더 편리하게 사용할수 있도록 제공해주는 작업을 진행했습니다.  
+각 library의 세부 사항은 달랐지만, 사용법에 대해서는 유사한 점이 많았습니다. 특히 mutex 와 lock 관련하여서는 `RAII (Resource Acquisition Is Initialization)` 기법을 사용하여 좀 더 편리하게 사용할 수 있도록 하였습니다.  
 
-대부분의 경우 multithread를 지원하는 C++ 컴파일러들은 플랫폼에 의존적인 API와 플랫폼에 독립적인 class library로 구성되었습니다.  
-그 결과 multithread application 들이 많이 생겨나기 시작했습니다.  
-하지만 메모리 모델의 표준정립이 없으므로 플랫폼별로 multithread code도 달라야만 해서 다른 hardware에 동작하도록 cross-platform code 작업에는 많은 비용이 발생해야 했습니다.  
+대부분의 경우 multi-thread를 지원하는 C++ 컴파일러들은 플랫폼에 의존적인 API와 플랫폼에 독립적인 class library로 구성되었습니다.  
+그 결과 multi-thread application 들이 많이 생겨나기 시작했습니다.  
+하지만 메모리 모델의 표준정립이 없으므로 플랫폼별로 multi-thread code도 달라야만 해서 다른 hardware에 동작하도록 cross-platform code 작업에는 많은 비용이 발생해야 했습니다.  
 
 ####1.3.2 표준으로 Concurrency 지원
 
 C++11 표준 재정으로 이 모든 것이 변했습니다. thread를 인식하는 메모리 모델 뿐만 아니라 thread를 관리하는 class, 공유 data 보호, thread 간의 동기화연산, atomic 연산에 대해서도 표준화 했습니다.  
-새로운 C++ Thread Library는 Boost Thread Library의 영향을 크게 받았습니다.  
+새로운 C++ Thread Library는 `Boost Thread Library`의 영향을 크게 받았습니다.  
 
 ####1.3.3 C++ Thread Library의 효율성
 
 C++ 표준의 thread library는 low-level 요소들을 래핑하여 제공을 해 줍니다.  
-그러므로 당연히 추상화 비용 (Abstraction penalty)에 대해서 생각하지 않을 수 없습니다.  
+그러므로 당연히 `추상화 비용 (Abstraction penalty)`에 대해서 생각하지 않을 수 없습니다.  
 
 Abstraction penalty 란 추상화를 해서 구현을 하면 좀 더 일반적인 상황에 대한 고려를 해야하므로 특정 상황에서 최적의 성능을 발휘하는 code에 비해서 상대적으로 속도, 메모리, 실행파일 크기 등에서 어느 정도 오버해드가 발생 할수 밖에 없나는 뜻입니다.  
 
@@ -166,15 +165,15 @@ low-level API를 직접 사용하는거와 거의 비슷한 성능을 내도록 
 예전에는 각 플랫폼별 어셈블리 언어에 맞게끔 다르게 사용했지만, 이젠 어디에서나 동일하게 사용이 가능합니다.  
 새로운 표준 타입을 사용하면 더 쉽게 개발 및 유지보수가 가능하며, 여러 플랫폼에서 사용이 가능합니다.  
 
-C++ 표준위원회는 multithread code를 좀 더 쉽고 오류가 덜 나도록 사용할 수 있도록 높은 수준의 추상화를 제공합니다.  
+C++ 표준위원회는 multi-thread code를 좀 더 쉽고 오류가 덜 나도록 사용할 수 있도록 높은 수준의 추상화를 제공합니다.  
 대부분의 경우 표준화된 library 만으로 성능과 편리성을 모두 만족시켜 줄 수 있지만, 이게 플랫폼별 API보다 성능이 더 뛰어나다고는 말할수 없습니다.  
 특별한 경우에 대해서는 플랫폼 별 기능을 사용해야 할 수도 있습니다.
 
 ####1.3.4 플랫폼 별 기능
 
 C++ 쓰레드 라이브러리는 멀티스레딩 및 Concurrency에 대한 거의 모든 기능들을 제공하지만, 거기에는 없는 각 플랫폼 별 기능들이 있을 수 있습니다.  
-C++ 쓰레드 라이브러리는 각 플랫폼별 API를 제어할 수 있도록 native_handle()를 제공합니다.  
-이 책에서 native_handle()을 이용한 조작은 설명되지 않을 것입니다.  
+C++ 쓰레드 라이브러리는 각 플랫폼별 API를 제어할 수 있도록 `native_handle()`를 제공합니다.  
+이 책에서 `native_handle()`을 이용한 조작은 설명되지 않을 것입니다.  
 물론 플랫폼별 기능을 사용하는것을 고려하기 전에 표준 라이브러리가 제공하는 것을 이해하고 활용하는 것이 더 중요합니다.  
 
 ###1.4 시작하기  
@@ -185,23 +184,36 @@ C++11 호환 컴파일러를 준비합니다.
 
 간단한 Hello World 예제를 한번 보겠습니다.  
 
-(예제코드 p.13). 
+```C++
+#include <iostream>
+void main()
+{
+    std::cout << "Hello World\n";
+}
+```
 
 이것을 Hello, Concurrenct World와 비교해 보겠습니다.  
 
-(예제코드 p.13)  
+```C++
+#include <iostream>
+#include <thread>    // 1. thread header 추가
+
+void hello()         // 2. output 부분을 별도 function으로 구현
+{
+    std::cout << "Hello World\n";
+}
+
+void main()
+{
+    std::thread t(hello);    // 3. thread 생성
+    t.join();                // 4. thread 종료를 기다림
+}
+```
 
 다른 점:  
 
-1. thread를 include 했습니다. C++ 멀티스레딩을 제공하는 함수와 class들은 thread에서 제공합니다. 공유 데이터를 보호하는 것은 다른 헤더파일에 있습니다.  
+1. `thread`를 include 했습니다. C++ 멀티스레딩을 제공하는 함수와 class들은 thread에서 제공합니다. 공유 데이터를 보호하는 것은 다른 헤더파일에 있습니다.  
 
-2. 메세지를 출력하는 것을 별도의 함수로 구현했습니다. 왜냐면 모든 스레드를 실행하기 위해서는 초기화 함수가 필요합니다. 응용 프로그램의 초기 쓰레드는 main() 이지만, 다른 모든 스레드는 std::thread의 객체의 생성자로부터 생성됩니다. 여기서는 t라는 이름의 std::thread 객체가 hello() 함수를 초기화 함수로 가집니다.  
+2. 메세지를 출력하는 것을 별도의 함수로 구현했습니다. 왜냐면 모든 스레드를 실행하기 위해서는 초기화 함수가 필요합니다. 응용 프로그램의 초기 쓰레드는 `main()` 이지만, 다른 모든 스레드는 `std::thread`의 객체의 생성자로부터 생성됩니다. 여기서는 t라는 이름의 std::thread 객체가 `hello()` 함수를 초기화 함수로 가집니다.  
 
-3. main()에서 바로 hello() 함수를 호출하는것과는 달리 새로운 스레드를 만듭니다. 즉 main()과 hello()의 2개의 스레드가 실행되게 됩니다. 새로운 스레드를 가동시킨 후 기존 스레드는 계속해서 실행됩니다. 새로운 스레드가 종료될때까지 기다리지 않는다면 main()가 끝까지 다 실행되고 나면 새로운 스레드가 실행되기 전일지라도 프로그램은 종료하게 됩니다. 그것을 막기 위해서 join()을 호출하여 hello() 스레드가 종료될때까지 기다리게 하였습니다.  
-
- (P.15)
-
-
-
-
-
+3. main()에서 바로 hello() 함수를 호출하는것과는 달리 새로운 스레드를 만듭니다. 즉 main()과 hello()의 2개의 스레드가 실행되게 됩니다. 새로운 스레드를 가동시킨 후 기존 스레드는 계속해서 실행됩니다. 새로운 스레드가 종료될때까지 기다리지 않는다면 main()가 끝까지 다 실행되고 나면 새로운 스레드가 실행되기 전일지라도 프로그램은 종료하게 됩니다. 그것을 막기 위해서 `join()`을 호출하여 hello() 스레드가 종료될때까지 기다리게 하였습니다.
