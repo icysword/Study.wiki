@@ -16,7 +16,59 @@ main() 이 return 하면 프로그램이 종료하게 되듯이, thread로 실�
 
 #### 2.1.1 thread 실행  
 
+- thread는 std::thread 객체를 생성하면서 실행됩니다.
+- 가장 간단한 형태는 parameter가 없고 return 값이 없는 function을 실행하는 것입니다.
 
+```C++
+#include <thread>
 
+void F();
+std::thread T(F);
+```
 
+- function 뿐만 아니라 callable type 의 객체도 std::thread의 생성자에 전달이 가능합니다.
 
+```C++
+class background_task
+{
+public:
+    void operator()() const { do_something(); }
+};
+
+background_task B;
+std::thread T(B);
+```
+
+- std::thread에 의해 실행되어지는 function object는 thread 실행시 그 영역으로 copy 되어져서 그 사본이 실행되는 것입니다.
+- function object를 std::thread의 인자로 전달할 때 `C++ most vexing parse`가 일어나지 않도록 주의해야 합니다.
+  - C++ most vexing parse 에 대한 자세한 사항은 아래 Link의 Post를 참고하세요.
+    - [C++의 most vexing parse 를 조심하자.](http://devluna.blogspot.kr/2015/01/item-6-c-most-vexing-parse.html)
+- 이름이 있는 variable을 전달하는게 아니라 type형을 그대로 전달할 경우 C++ most vexing parse가 발생 합니다.
+
+```C++
+std::thread T(background_task());
+```
+
+- 위 code는 background_task의 생성자를 통해 만들어진 객체가 전달되는게 아니라, background_task를 return 하고 인자가 없는 function pointer라고 인식합니다.
+- 이 경우 괄호를 추가하거나 uniform initialization을 사용하면 C++ most vexing parse를 피할 수 있습니다.
+
+```C++
+std::thread T((background_task()));  // #1
+std::thread T{ background_task() };  // #2
+```
+
+- `#1`의 경우 괄호를 추가하여 함수 선언으로 해석되는 것을 막았으며,
+- `#2`의 경우에는 uniform initialization 문법을 사용하여 변수선언으로 인식하게 하였습니다.
+
+- 이런 문제를 피하는 또 다른 방법은 lambda식을 사용하는 것입니다.
+- 위의 예제를 lambda식을 활용하여 아래와 같이 표현 할 수 있습니다.
+
+```C++
+std::thread T([](){ do_something(); });
+```
+
+- thread를 시작한 뒤에는 그것이 끝나기를 기다릴 것인지 (`.join()`) 아니면 알아서 수행되도록 내버려 둘 것인지 (`.detach()`)를 선택 할 수 있습니다.
+- std::thread 객체가 종료될때까지 그 결정을 하지 않는다면 std::thread의 destructor는 std::terminate()를 호출합니다.
+- 수행시킨 thread가 제대로 join 이나 detach 되었는지, 아니면 exception이 발생하였는지 확인하는건 필수적입니다.
+
+- (p.17) 계속
