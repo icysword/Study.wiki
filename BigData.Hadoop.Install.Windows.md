@@ -28,3 +28,19 @@ SHUTDOWN_MSG: Shutting down NameNode at SJ-ATIV/192.168.56.1
 
 - `C:/hadoop/sbin`으로 이동하여 `start-yarn` 실행
 
+--------------------------------------------
+
+- Cygwin 2.774
+- Java 1.7.0
+- Hadoop 0.20.2
+
+- Cygwin Install
+  - default로 쭉쭉쭉 하다가 select packages 에서 openssh 로 검색 모두 다운
+  - openssl로 검색 모두 다운로드
+  - tcp_wrappers 모두 다운로드
+  - diffutils
+  - 넥스트 넥스트
+
+- Cygwin 실행
+  - ssh-host-config -> yes 엔터 3번 -> blank 엔터 -> no 엔터 -> yes -> password 입력
+  - 
