@@ -18,15 +18,17 @@
 ## 3. Hadoop 환경 설정
 
 - `ect/hadoop/hadoop-env.cmd` 의 25번째 줄을 `JAVA_HOME`의 위치와 같게 수정
-- `C:/hadoop/bin` 으로 이동하여 `hadoop`실행
-- `hadoop -namenode format` 실행
-   - 오류발생
+- `C:/hadoop/bin` 으로 이동하여 `hadoop namenode -format` 실행
 
 ```
-Unrecognized option: -namenode
-Error: Could not create the Java Virtual Machine.
-Error: A fatal exception has occurred. Program will exit
+메세지 들이 우루루 나오고...
+SHUTDOWN_MSG: Shutting down NameNode at SJ-ATIV/192.168.56.1
+위 메세지 출력 후 종료
 ```
+
+- `C:/hadoop/sbin`으로 이동하여 `start-yarn` 실행
+
+
 
 
 
