@@ -32,3 +32,4 @@ ISO로 바로 다운로드도 가능하고 torrent 파일로도 제공합니다.
 
 설치에 대한 안내는 아래 Link에서 확인 가능합니다.
 
+#### [VirtualBox에 CentOS 설치하기](https://github.com/icysword/Study/wiki/Linux.CentOS.VirtualBoxInstall)
