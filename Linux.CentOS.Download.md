@@ -26,7 +26,7 @@ neowiz, daumkakao, kaist 등 아는 이름들도 있습니다.
 ![CentOS Homepage](https://github.com/icysword/Study/wiki/Linux/CentOS/image/CentOS.download.05.png)
 
 다운로드 가능한 목록들이 나옵니다.  
-ISO로 바로 다운로드도 가능하고 torrent 파일로도 제공합니다.  
+ISO로 바로 다운로드도 가능하고 torrent 파일로도 제공합니다.
 - LiveCD : 설치하지않고 바로 부팅 가능한 이미지 입니다.
 - bin : 설치파일 입니다. (이걸 다운로드 받으셔야 합니다.)
 - minimal : 최소한의 기능만을 담은 설치파일 입니다.
