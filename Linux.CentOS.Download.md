@@ -1,46 +1,38 @@
-## 1. Hadoop Download
+### CentOS 다운로드 받기 ( 6.7 버전 기준 )
 
-- <http://hadoop.apache.org> 에서 다운로드 받습니다.
-  - source 버전이 아닌 binary를 받습니다.
-- `C:/hadoop`에 압축을 풉니다.
-- <https://github.com/prabaprakash/Hadoop-2.3-Config/archive/master.zip>에서 `Pre Configured file`을 다운로드 받습니다.
-- 다운로드 받은 `Pre Configured file`의 압축을 풀어서 bin 폴더내의 `yarn.cmd`를 `hadoop/bin`에 덮어씁니다.
-- `etc/hadoop` 안의 파일들도 덮어씁니다.
+1. CentOS Homepage 로 접속합니다. ( <https://www.centos.org> )
 
-## 2. 환경 변수 설정
+![CentOS Homepage](https://github.com/icysword/Study/wiki/Linux/CentOS/image/CentOS.download.01.png)
 
-- `HODOOP_HOME` = `C:/hadoop`
-- `JAVA_HOME` 이 설정되어 있지 않다면 환경변수에 Java가 설치된 폴더로 설정
-- `Path` 에 `;C:\hadoop\bin` , `JAVA_HOME` 안의 `bin` 폴더 추가
-- `cmd`를 관리자 권한으로 실행하여 `java -version` , `javac -version` 에서 버전정보가 제대로 보이나 확인
-  - 제대로 나오지 않는다면 Java를 다시 설치
+2. `Get CentOS Now` 를 눌러서 다음 page로 이동합니다.
 
-## 3. Hadoop 환경 설정
+![CentOS Homepage](https://github.com/icysword/Study/wiki/Linux/CentOS/image/CentOS.download.02.png)
 
-- `ect/hadoop/hadoop-env.cmd` 의 25번째 줄을 `JAVA_HOME`의 위치와 같게 수정
-- `C:/hadoop/bin` 으로 이동하여 `hadoop namenode -format` 실행
+위 쪽에 있는 밝은 버튼을 누르면 최신 버전인 7버전 다운로드가 가능하지만, 아직까지 관련 자료나 사용법 등에 대한 안내가 6버전이 많아서 6.7을 다운로드 받는게 좋습니다.
 
-```
-메세지 들이 우루루 나오고...
-SHUTDOWN_MSG: Shutting down NameNode at SJ-ATIV/192.168.56.1
-위 메세지 출력 후 종료
-```
+3. `More download choices` 를 눌러서 다음 page로 이동합니다.
 
-- `C:/hadoop/sbin`으로 이동하여 `start-yarn` 실행
+![CentOS Homepage](https://github.com/icysword/Study/wiki/Linux/CentOS/image/CentOS.download.03.png)
 
---------------------------------------------
+4. `6.7` 옆에 있는 `x86_64`를 누릅니다.
 
-- Cygwin 2.774
-- Java 1.7.0
-- Hadoop 0.20.2
+![CentOS Homepage](https://github.com/icysword/Study/wiki/Linux/CentOS/image/CentOS.download.04.png)
 
-- Cygwin Install
-  - default로 쭉쭉쭉 하다가 select packages 에서 openssh 로 검색 모두 다운
-  - openssl로 검색 모두 다운로드
-  - tcp_wrappers 모두 다운로드
-  - diffutils
-  - 넥스트 넥스트
+다운로드 받을수 있는 mirror site 들의 목록이 나옵니다.  
+neowiz, daumkakao, kaist 등 아는 이름들도 있습니다.  
 
-- Cygwin 실행
-  - ssh-host-config -> yes 엔터 3번 -> blank 엔터 -> no 엔터 -> yes -> password 입력
-  - 
+5. 원하는 곳 아무 곳을 눌러서 이동합니다.
+
+![CentOS Homepage](https://github.com/icysword/Study/wiki/Linux/CentOS/image/CentOS.download.05.png)
+
+다운로드 가능한 목록들이 나옵니다.  
+ISO로 바로 다운로드도 가능하고 torrent 파일로도 제공합니다.  
+- LiveCD : 설치하지않고 바로 부팅 가능한 이미지 입니다.
+- bin : 설치파일 입니다. (이걸 다운로드 받으셔야 합니다.)
+- minimal : 최소한의 기능만을 담은 설치파일 입니다.
+- netinstall : Network에 연결한 상태에서 다운로드 받으면서 설치가 가능한 이미지입니다.
+
+6. `bin` 이미지를 다운로드 받습니다.
+
+설치에 대한 안내는 아래 Link에서 확인 가능합니다.
+
