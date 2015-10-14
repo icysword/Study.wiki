@@ -6,6 +6,8 @@ Welcome to the Study wiki!
 
 # [Big Data & Cloud](https://github.com/icysword/Study/wiki/BigData)
 
+# [Linux](https://github.com/icysword/Study/wiki/Linux)
+
 ## 커밋
 
 ### 커밋 시기
