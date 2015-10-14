@@ -1,13 +1,14 @@
-## 1. Hadoop Download
+### 1. VirtualBox 설치
 
-- <http://hadoop.apache.org> 에서 다운로드 받습니다.
-  - source 버전이 아닌 binary를 받습니다.
-- `C:/hadoop`에 압축을 풉니다.
-- <https://github.com/prabaprakash/Hadoop-2.3-Config/archive/master.zip>에서 `Pre Configured file`을 다운로드 받습니다.
-- 다운로드 받은 `Pre Configured file`의 압축을 풀어서 bin 폴더내의 `yarn.cmd`를 `hadoop/bin`에 덮어씁니다.
-- `etc/hadoop` 안의 파일들도 덮어씁니다.
+- 자세한 내용은 생략하겠습니다.
+  - VirtualBox Download
+  - VirtualBox Extention Pack Download
+  - VirtualBox 설치
+  - CentOS 설치용 가성머신 생성
 
-## 2. 환경 변수 설정
+### 2. CentOS Image Download
+
+- 아래 Link 참조 바랍니다.
 
 - `HODOOP_HOME` = `C:/hadoop`
 - `JAVA_HOME` 이 설정되어 있지 않다면 환경변수에 Java가 설치된 폴더로 설정
