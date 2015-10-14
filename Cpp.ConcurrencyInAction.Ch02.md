@@ -68,7 +68,39 @@ std::thread T([](){ do_something(); });
 ```
 
 - thread를 시작한 뒤에는 그것이 끝나기를 기다릴 것인지 (`.join()`) 아니면 알아서 수행되도록 내버려 둘 것인지 (`.detach()`)를 선택 할 수 있습니다.
-- std::thread 객체가 종료될때까지 그 결정을 하지 않는다면 std::thread의 destructor는 std::terminate()를 호출합니다.
+- std::thread 객체가 종료되기 전에 그 결정을 하지 않은 상태에서 프로그램이 종료되면 std::thread의 destructor는 std::terminate()를 호출합니다.
+- std::thread 객체를 `.detach()`할 경우 thread는 std::object가 해제된 후에도 계속해서 동작하게 됩니다.
 - 수행시킨 thread가 제대로 join 이나 detach 되었는지, 아니면 exception이 발생하였는지 확인하는건 필수적입니다.
+
+- thread가 종료되길 기다리지 않기로 했다면, thread에서 사용하는 data 들이 thread 종료시까지 유효한지 확인을 해야 합니다.
+  - thread에서 다른 function 내의 지역변수의 pointer 나 reference를 사용하는 경우에 thread 보다 먼저 해당 function이 종료된 경우에는 dangling pointer/reference를 가리키게 됩니다.
+
+```C++
+struct func
+{
+    int &i;
+    func(int& i+) : i(i_) {}
+    void operator() ()
+    {
+        for (unsigned j = 0; j < 1000000; ++j)
+        {
+            do_something(i);   // 1. Potential access to dangling reference
+        }
+    }
+};
+
+void oops()
+{
+    int localValue = 0;
+    func F(localValue);
+    std::thread T(F);
+    T.detach();               // 2. Don't wait for thread to finish
+}                             // 3. oops() is completed, but T might still be running
+```
+
+- 이 경우 oops()가 std::thread T 의 종료를 기다리지 않기로 결정했습니다.
+- 그런데 T가 수행한 F에서 oops()의 지역변수 localValue를 이용하여 작업을 하고 있습니다.
+- oops()가 종료된 후 해당 값들이 해제된 후에도 그 값들을 계속 사용하므로 올바르지 않은 결과가 나올 수 있습니다.
+- 이런 문제는 thread 사용시의 문제가 아니라 single thread code에서도 피해야 하는 유형입니다.
 
 - (p.17) 계속
