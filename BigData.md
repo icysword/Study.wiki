@@ -1,5 +1,7 @@
 # [Hadoop](https://github.com/icysword/Study/wiki/BigData.Hadoop)
 
+- hadoop.master.ifcfg-eth0
+
 ```
 DEVICE=eth0
 HWADDR=08:00:27:06:20:B7
@@ -9,6 +11,8 @@ ONBOOT=no
 NM_CONTROLLED=yes
 BOOTPROTO=dhcp
 ```
+
+- hadoop.master.ifcfg-eth1
 
 ```
 DEVICE=eth1
