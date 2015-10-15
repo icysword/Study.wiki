@@ -1,5 +1,11 @@
 # [Hadoop](https://github.com/icysword/Study/wiki/BigData.Hadoop)
 
+```
+# cd /etc/sysconfig/network-scripts
+# cp ifcfg-eth0 ifcfg-eth1
+# vi ifcfg-eth1
+```
+
 - hadoop.master.ifcfg-eth0
 
 ```
