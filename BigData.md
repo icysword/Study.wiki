@@ -24,9 +24,9 @@ BOOTPROTO=dhcp
 DEVICE=eth1
 HWADDR=08:00:27:1D:34:59
 TYPE=Ethernet
-IPADDR=192.168.100.2
-NETWORK=192.168.100.0
-GATEWAY=192.168.100.1
+IPADDR=192.168.56.101
+NETWORK=192.168.56.105
+GATEWAY=192.168.56.1
 NETMASK=255.255.255.0
 ONBOOT=yes
 NM_CONTROLLED=yes
@@ -40,9 +40,9 @@ BOOTPROTO=no
 ```
 
 - 위 과정과 같은 방법으로 다른 server 들도 설정합니다.
-  - hadoop.slave.1 : `192.168.100.101`
-  - hadoop.slave.2 : `192.168.100.102`
-  - hadoop.slave.3 : `192.168.100.103`
+  - hadoop.slave.1 : `192.168.56.105`
+  - hadoop.slave.2 : `192.168.56.102`
+  - hadoop.slave.3 : `192.168.56.103`
 
 - host 설정
   - 4대의 pc에 동일하게 다 설정
@@ -52,8 +52,70 @@ BOOTPROTO=no
 ```
 
 ```
-192.168.100.2   hadoop.master
-192.168.100.101 hadoop.slave.1
-192.168.100.102 hadoop.slave.2
-192.168.100.103 hadoop.slave.3
+192.168.56.101 hadoop.master
+192.168.56.105 hadoop.slave.1
+192.168.56.102 hadoop.slave.2
+192.168.56.103 hadoop.slave.3
 ```
+
+- IP를 위와 똑같이 하려하지 마시고, `ifconfig`로 확인한 값에 따라 설정하세요.
+- 장치 이름이 `eth1`이 아닐 수도 있습니다. 해당 장비이름에 맞추어서 설정하세요.  
+
+- ssh 연결 확인
+  - 처음 연결시 인증을 받아야 합니다. (yes 입력)
+  - 다음부터 연결 할때마다 password를 입력해야 합니다.
+  - 그래서 인증 key를 생성해서 배포하는게 편리합니다.
+
+```
+ssh hadoop.slave.1     # yes 입력
+ssh hadoop.slave.1     # root@hadoop.slave.1의 password 입력
+ssh-keygen -t rsa      # enter 3번
+```
+
+- 실제 화면은 다음과 같습니다.
+
+```
+[root@hadoop network-scripts]# ssh hadoop.slave.1
+The authenticity of host 'hadoop.slave.1 (192.168.56.105)' can't be established.
+RSA key fingerprint is c4:29:35:8f:56:14:24:d6:0a:1e:ed:29:39:0e:98:be.
+Are you sure you want to continue connecting (yes/no)? yes
+Warning: Permanently added 'hadoop.slave.1,192.168.56.105' (RSA) to the list of known hosts.
+Connection closed by 192.168.56.105
+[root@hadoop network-scripts]# ssh hadoop.slave.1
+root@hadoop.slave.1's password: 
+[root@hadoop ~]# ssh-keygen -t rsa
+Generating public/private rsa key pair.
+Enter file in which to save the key (/root/.ssh/id_rsa): 
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in /root/.ssh/id_rsa.
+Your public key has been saved in /root/.ssh/id_rsa.pub.
+The key fingerprint is:
+cd:8e:7e:e1:71:87:09:fd:e6:bb:a1:61:80:33:63:e3 root@hadoop.slave.1
+The key's randomart image is:
++--[ RSA 2048]----+
+|                 |
+|                 |
+|           .     |
+|         +. .    |
+|        S +. +   |
+|       o Bo.+ +  |
+|        E..+o+.  |
+|       .  o. o.. |
+|        ..  . oo |
++-----------------+
+```
+
+- 인증키가 생성되었습니다.
+- ssh 인증키를 배포해야 합니다.
+
+```
+cd .ssh/
+scp id_rsa.pub /home/hadoop/.ssh/authorized_keys
+scp id_rsa.pub hadoop@big02:/home/hadoop/.ssh/authorized_keys
+scp id_rsa.pub hadoop@big03:/home/hadoop/.ssh/authorized_keys
+scp id_rsa.pub hadoop@big04:/home/hadoop/.ssh/authorized_keys
+```
+
+- 이후 `ssh hadoop.slave.1` 등으로 접속할 때 password를 묻지 않습니다.
+
