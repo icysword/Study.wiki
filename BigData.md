@@ -32,3 +32,10 @@ ONBOOT=yes
 NM_CONTROLLED=yes
 BOOTPROTO=no
 ```
+
+* Network Restart
+
+```
+# /etc/init.d/network restart
+```
+
