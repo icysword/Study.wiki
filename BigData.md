@@ -43,3 +43,17 @@ BOOTPROTO=no
   - hadoop.slave.1 : `192.168.100.101`
   - hadoop.slave.2 : `192.168.100.102`
   - hadoop.slave.3 : `192.168.100.103`
+
+- host 설정
+  - 4대의 pc에 동일하게 다 설정
+
+```
+# vi /etc/hosts
+```
+
+```
+192.168.100.2   hadoop.master
+192.168.100.101 hadoop.slave.1
+192.168.100.102 hadoop.slave.2
+192.168.100.103 hadoop.slave.3
+```
