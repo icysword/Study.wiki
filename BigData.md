@@ -33,9 +33,13 @@ NM_CONTROLLED=yes
 BOOTPROTO=no
 ```
 
-* Network Restart
+- Network Restart
 
 ```
 # /etc/init.d/network restart
 ```
 
+- 위 과정과 같은 방법으로 다른 server 들도 설정합니다.
+  - hadoop.slave.1 : `192.168.100.101`
+  - hadoop.slave.2 : `192.168.100.102`
+  - hadoop.slave.3 : `192.168.100.103`
