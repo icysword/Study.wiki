@@ -85,3 +85,9 @@ exit
 
 - 크게 Sharding 을 구축을하고
   - 각각의 Shade Node를 Replica Set으로 구성
+
+### Replica 구축 예제
+
+- 통상적으로 Service 망과 Backup 망은 별도로 운영
+  - Service망으로 Backup등과 같은 대용량 트래픽이 몰리면 Service가 중단 될 수 있음
+
