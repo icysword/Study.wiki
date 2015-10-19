@@ -283,3 +283,41 @@ ssh root@hadoop.slave.1 "ln -s hadoop-2.5.1 hadoop"
 hadoop namenode -format
 start-all.sh
 ```
+
+- 참고로 다 내리는 것은
+```
+stop-all.sh
+```
+
+- jsp 명령어로 확인
+  - hadoop.master
+  ```
+[root@hadoop ~]# jps
+6070 Jps
+3420 ResourceManager
+```
+  - hadoop.slave.1
+  ```
+[root@hadoop ~]# jps
+6070 Jps
+3420 ResourceManager
+```
+  - hadoop.slave.2
+  ```
+[root@hadoop ~]# jps
+3650 Jps
+3419 DataNode
+3501 NodeManager
+```
+  - hadoop.slave.3
+  ```
+[root@hadoop ~]# jps
+5505 Jps
+3058 ResourceManager
+5274 DataNode
+5371 NodeManager
+```
+
+- 이상하다 namenode가 없다.
+  - http://hadoop.master:50070 : 안붙음
+  - http://hadoop.master:8088 : 붙음
