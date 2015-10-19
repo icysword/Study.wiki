@@ -121,7 +121,7 @@ The key's randomart image is:
 export JAVA_HOME=$HOME/java
 export HADOOP_HOME=$HOME/hadoop
 
-PATH=$PATH:$HOME/bin:$JAVA_HOME/bin:$HADOOP_HOME/sbin
+PATH=$PATH:$HOME/bin:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
 
 export PATH
 ```
@@ -266,4 +266,15 @@ ssh hadoop.slave.1
 --------------------
 
 #### hadoop 배포
+
+- 참고로 master의 내용을 slave로 복사가 필요한 경우 아래와 같이 가능합니다.
+  ```
+scp .bash_profile root@hadoop.slave.1:~
+scp .bash_profile root@hadoop.slave.2:~
+scp .bash_profile root@hadoop.slave.3:~
+
+scp -r hadoop-2.6.1 root@hadoop.slave.1:~
+
+ssh root@hadoop.slave.1 "ln -s hadoop-2.5.1 hadoop"
+```
 
