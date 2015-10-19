@@ -7,7 +7,10 @@
   - [CentOS 다운로드 받기](https://github.com/icysword/Study/wiki/Linux.CentOS.Download)
   - [VirtualBox에 CentOS 설치하기](https://github.com/icysword/Study/wiki/Linux.CentOS.VirtualBoxInstall)
   - [CentOS에 Java 8 설치하기](https://github.com/icysword/Study/wiki/Linux.CentOS.Java8)
-- 위 과정까지 진행되었다는 가정 하에서 진행하겠습니다.
+- 위 과정까지 먼저 진행을 해 줍니다.
+- 그런 다음 VM Image를 4개 복사합니다.
+  - 복사 방법은 
+  - 각각의 이름을 `hadoop.master` , `hadoop.slave.1` , `hadoop.slave.2` , `hadoop.slave.3`
 
 ### Network 설정
 
