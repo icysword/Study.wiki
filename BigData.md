@@ -157,7 +157,85 @@ export YARN_HOME=$HADOOP_HOME
 export HADOOP_CONF_DIR=$HADOOP_HOME/etc/hadoop
 export YARN_CONF_DIR=$HADOOP_HOME/etc/hadoop
 ```
-
+  - slaves 에 노드들 저장
+  ```
+hadoop.slaves.1
+hadoop.slaves.2
+hadoop.slaves.3
+```
+  - core-site.xml 의 아래 tag 부분에 추가
+  ```XML
+<configuration>
+  <property>
+    <name>fs.default.name</name>
+    <value>hdfs://hadoop.master:9000</value>
+  </property>
+  <property>
+    <name>hadoop.tmp.dir</name>
+    <value>~/hadoop/hadoop/tmp/</value>
+  </property>
+</configuration>
+```
+  - ~/hadoop/hadoop/tmp 라는 디렉토리 생성
+    - 자세한 사항은 Link 참조 : <http://hadoop.apache.org/docs/r2.5.0/hadoop-project-dist/hadoop-common/core-default.xml>
+  - hdfs-site.xml 의 아래 tag 부분에 추가
+  ```XML
+<configuration>
+  <property>
+    <name>dfs.replication</name>
+    <value>3</value>
+  </property>
+  <property>
+    <name>dfs.permissions</name>
+    <value>false</value>
+  </property>
+  <property>
+    <name>dfs.namenode.secondary.http-address</name>
+    <value>hadoop.slave.1:50090</value>
+  </property>
+  <property>
+    <name>dfs.namenode.secondary.https-address</name>
+    <value>hadoop.slave.1:50091</value>
+  </property>
+</configuration>
+```
+    - 참조 : <http://hadoop.apache.org/docs/r2.5.0/hadoop-project-dist/hadoop-hdfs/hdfs-default.xml>
+  - mapred-site.xml 의 아래 tag 부분에 추가
+  ```XML
+<configuration>
+  <property>
+    <name>mapreduce.framework.name</name>
+    <value>yarn</value>
+  </property>
+</configuration>
+```
+    - 참조 : <http://hadoop.apache.org/docs/r2.5.0/hadoop-mapreduce-client/hadoop-mapreduce-client-core/mapred-default.xml>
+  - yarn-site.xml 에 Resource Manager, Node Manager 정보 설정
+  ```XML
+<configuration>
+  <property>
+    <name>yarn.nodemanager.aux-services</name>
+    <value>mapreduce_shuffle</value>
+  </property>
+  <property>
+    <name>yarn.nodemanager.aux-services.mapreduce.shuffle.class</name>
+    <value>org.apache.hadoop.mapred.ShuffleHandler</value>
+  </property>
+  <property>
+    <name>yarn.resourcemanager.resource-tracker.address</name>
+    <value>hadoop.master:8025</value>
+  </property>
+  <property>
+    <name>yarn.resourcemanager.scheduler.address</name>
+    <value>hadoop.master:8030</value>
+  </property>
+  <property>
+    <name>yarn.resourcemanager.address</name>
+    <value>hadoop.master:8040</value>
+   </property>
+</configuration>
+```
+    - 참고 : <http://hadoop.apache.org/docs/r2.5.0/hadoop-yarn/hadoop-yarn-common/yarn-default.xml>
 
 ---------------
 
@@ -185,3 +263,6 @@ ssh hadoop.slave.1
 
 - 이후 `ssh hadoop.slave.1` 등으로 접속할 때 password를 묻지 않습니다.
 
+--------------------
+
+#### hadoop 배포
