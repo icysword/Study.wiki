@@ -107,6 +107,30 @@ The key's randomart image is:
 +-----------------+
 ```
 
+---------------
+
+#### Hadoop 설치
+
+1. Hadoop download 및 압축풀기, PATH 지정
+  - Hadoop Download : <http://hadoop.apache.org> (2.6.1)
+  - 홈 Directory로 이동 : `mv hadoop-2.6.1.tar.gz ~`
+  - 압축 풀기 : `tar zxvf  hadoop-2.6.1.tar.gz`
+  - Link 생성 : `ln -s hadoop-2.6.1 hadoop`
+  - `.bash_profile`에 HADOOP_HOME 과 PATH 설정 : `vi .bash_profile`
+  ```
+export JAVA_HOME=$HOME/java
+export HADOOP_HOME=$HOME/hadoop
+
+PATH=$PATH:$HOME/bin:$JAVA_HOME/bin:$HADOOP_HOME/sbin
+
+export PATH
+```
+
+1. Hadoop 환경변수 설정
+
+
+---------------
+
 - 인증키가 생성되었습니다.
 - ssh 인증키를 배포해야 합니다.
 
