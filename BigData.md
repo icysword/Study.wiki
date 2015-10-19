@@ -127,6 +127,36 @@ export PATH
 ```
 
 1. Hadoop 환경변수 설정
+  - 환경설정 파일이 있는 경로 : `$HADOOP_HOME/etc/hadoop/`
+    - hadoop-env.sh : Hadoop을 실행하는 shell-script로서, JDK path, classpath 등을 설정
+    - slaves : data node들의 server를 지정
+    - core-site.xml : HDFS와 MapReduce에서 공통적으로 사용할 정보 설정 , hdfs-site와 mapred-site의 공통 설정 부분
+    - hdfs-site.xml : HDFS(Hadoop File System) 관련 환경 정보 설정
+    - mapred-site.xml : MapReduce의 application 정보 설정
+    - yarn-site.xml : Resource Manager, Node Manager 정보 설정
+    - yarn-env.sh : Yarn을 실행하는 shee-script
+    - 자세한 사항은 <http://hadoop.apache.org/docs/r2.5.0/hadoop-project-dist/hadoop-common/ClusterSetup.html> 를 참조하세요.
+  - hadoop-env.sh 최상단에 추가
+  ```
+export JAVA_HOME=/home/hadoop/java
+export HADOOP_HOME=/home/hadoop/hadoop
+export HADOOP_MAPRED_HOME=$HADOOP_HOME
+export HADOOP_COMMON_HOME=$HADOOP_HOME
+export YARN_HOME=$HADOOP_HOME
+export HADOOP_CONF_DIR = $HADOOP_HOME/etc/hadoop
+export YARN_CONF_DIR=$HADOOP_HOME/etc/hadoop
+```
+  - yarn-env.sh 최상단에 추가
+  ```
+export JAVA_HOME=/home/hadoop/java
+export HADOOP_HOME=/home/hadoop/hadoop
+export HADOOP_MAPRED_HOME=$HADOOP_HOME
+export HADOOP_COMMON_HOME=$HADOOP_HOME
+export HADOOP_HDFS_HOME=$HADOOP_HOME
+export YARN_HOME=$HADOOP_HOME
+export HADOOP_CONF_DIR=$HADOOP_HOME/etc/hadoop
+export YARN_CONF_DIR=$HADOOP_HOME/etc/hadoop
+```
 
 
 ---------------
