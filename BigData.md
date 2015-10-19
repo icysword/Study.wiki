@@ -159,9 +159,9 @@ export YARN_CONF_DIR=$HADOOP_HOME/etc/hadoop
 ```
   - slaves 에 노드들 저장
   ```
-hadoop.slaves.1
-hadoop.slaves.2
-hadoop.slaves.3
+hadoop.slave.1
+hadoop.slave.2
+hadoop.slave.3
 ```
   - core-site.xml 의 아래 tag 부분에 추가
   ```XML
