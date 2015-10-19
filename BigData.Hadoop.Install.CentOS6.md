@@ -1,11 +1,18 @@
 ## Hadoop 설치하기
 
+### CentOS 6 및 Java8 준비
+
 - CentOS 6 기준으로 설명드리겠습니다.
 - CentOS 설치에 대해서는 다음 Posting을 참조하시기 바랍니다.
   - [CentOS 다운로드 받기](https://github.com/icysword/Study/wiki/Linux.CentOS.Download)
   - [VirtualBox에 CentOS 설치하기](https://github.com/icysword/Study/wiki/Linux.CentOS.VirtualBoxInstall)
   - [CentOS에 Java 8 설치하기](https://github.com/icysword/Study/wiki/Linux.CentOS.Java8)
 - 위 과정까지 진행되었다는 가정 하에서 진행하겠습니다.
+
+### Network 설정
+
+- 이 부분은 아래 설명한 것과 완벽하게 같게 되지는 않습니다.
+  - 각자 Network 환경에 따라 수정하셔야 합니다.
 
 ```
 # cd /etc/sysconfig/network-scripts
@@ -359,3 +366,5 @@ start-all.sh
     <value>~/hadoop/hadoop/tmp/</value>
   </property>
 ```
+  - 위 구분이 master에 있으면 namenode는 안뜨는데 datanode는 뜸
+  - 그래서 master에는 지우고, slave에만 넣었더니 `hadoop datanode`로 실행이 가능
