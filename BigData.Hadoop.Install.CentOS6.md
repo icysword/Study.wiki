@@ -4,6 +4,7 @@
 - CentOS 설치에 대해서는 다음 Posting을 참조하시기 바랍니다.
   - [CentOS 다운로드 받기](https://github.com/icysword/Study/wiki/Linux.CentOS.Download)
   - [VirtualBox에 CentOS 설치하기](https://github.com/icysword/Study/wiki/Linux.CentOS.VirtualBoxInstall)
+  - [CentOS에 Java 8 설치하기](https://github.com/icysword/Study/wiki/Linux.CentOS.Java8)
 - 위 과정까지 진행되었다는 가정 하에서 진행하겠습니다.
 
 ```
