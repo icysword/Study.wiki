@@ -171,8 +171,9 @@ mkdir ~/hadoop
 
 ```
 cd ~/.ssh/
-scp id_rsa.pub /home/hadoop/.ssh/authorized_keys
-scp id_rsa.pub hadoop@big02:/home/hadoop/.ssh/authorized_keys
+scp id_rsa.pub ~/hadoop/.ssh/authorized_keys
+scp id_rsa.pub root@hadoop.slave.1:~/hadoop/.ssh/authorized_keys
+
 scp id_rsa.pub hadoop@big03:/home/hadoop/.ssh/authorized_keys
 scp id_rsa.pub hadoop@big04:/home/hadoop/.ssh/authorized_keys
 ```
