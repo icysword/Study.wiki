@@ -277,4 +277,9 @@ scp -r hadoop-2.6.1 root@hadoop.slave.1:~
 
 ssh root@hadoop.slave.1 "ln -s hadoop-2.5.1 hadoop"
 ```
+#### hadoop 실행
 
+```
+hadoop namenode -format
+start-all.sh
+```
