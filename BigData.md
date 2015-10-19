@@ -321,3 +321,34 @@ stop-all.sh
 - 이상하다 namenode가 없다.
   - http://hadoop.master:50070 : 안붙음
   - http://hadoop.master:8088 : 붙음
+
+- core-site.xml에서 temp 폴더 설정을 지웠다.
+```
+  <property>
+    <name>hadoop.tmp.dir</name>
+    <value>~/hadoop/hadoop/tmp/</value>
+  </property>
+```
+- 그런 다음 all stop 한다.
+```
+stop-all.sh
+```
+- 다시 시작
+```
+hadoop namenode -format
+start-all.sh
+```
+- jps 로 확인하니 떴다.
+```
+[root@hadoop ~]# jps
+9025 ResourceManager
+8788 NameNode
+9093 Jps
+```
+- core-site.xml을 다시 원래대로 추가 후 저장
+```
+  <property>
+    <name>hadoop.tmp.dir</name>
+    <value>~/hadoop/hadoop/tmp/</value>
+  </property>
+```
