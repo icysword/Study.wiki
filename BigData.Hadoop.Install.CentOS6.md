@@ -1,3 +1,7 @@
+## Hadoop 설치하기
+
+- CentOS 6 기준으로 설명드리겠습니다.
+- CentOS 설치에 대해서는 다음 Posting을 참조하시기 바랍니다.
 
 ```
 # cd /etc/sysconfig/network-scripts
