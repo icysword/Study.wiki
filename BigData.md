@@ -173,9 +173,8 @@ mkdir ~/hadoop
 cd ~/.ssh/
 scp id_rsa.pub ~/hadoop/.ssh/authorized_keys
 scp id_rsa.pub root@hadoop.slave.1:~/hadoop/.ssh/authorized_keys
-
-scp id_rsa.pub hadoop@big03:/home/hadoop/.ssh/authorized_keys
-scp id_rsa.pub hadoop@big04:/home/hadoop/.ssh/authorized_keys
+scp id_rsa.pub root@hadoop.slave.2:~/hadoop/.ssh/authorized_keys
+scp id_rsa.pub root@hadoop.slave.3:~/hadoop/.ssh/authorized_keys
 ```
 
 - 참고로 test를 할려면 hadoop이 아닌 ~/.ssh/authorized_keys에 추가한 뒤에 접속시 암호를 안묻는지 확인하면 됩니다.
