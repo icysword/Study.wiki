@@ -9,8 +9,10 @@
   - [CentOS에 Java 8 설치하기](https://github.com/icysword/Study/wiki/Linux.CentOS.Java8)
 - 위 과정까지 먼저 진행을 해 줍니다.
 - 그런 다음 VM Image를 4개 복사합니다.
-  - 복사 방법은 
-  - 각각의 이름을 `hadoop.master` , `hadoop.slave.1` , `hadoop.slave.2` , `hadoop.slave.3`
+  - 복사 방법은 [VirtualBox image 복사하기](https://github.com/icysword/Study/wiki/Linux.CentOS.VMCopy)를 참조하세요.
+    - 모두 내부망을 사용해야 하니 NAT말고 추가로 Network 카드를 추가해야 합니다.
+  - 각각의 이름을 `hadoop.master` , `hadoop.slave.1` , `hadoop.slave.2` , `hadoop.slave.3` 으로 합니다.
+
 
 ### Network 설정
 
