@@ -1,40 +1,50 @@
 ### CentOS에 Java8 설치하기
 
 - CentOS 6.7 버전에는 기본적으로 `Java7`이 설치되어 있습니다.
-![CentOS Homepage](https://github.com/icysword/Study/wiki/Linux/CentOS/image/CentOS.java.01.png)
 
-### CentOS 다운로드 받기 ( 6.7 버전 기준 )
+  ![CentOS Homepage](https://github.com/icysword/Study/wiki/Linux/CentOS/image/CentOS.java.01.png)
 
-#### 1. CentOS Homepage 로 접속합니다. ( <https://www.centos.org> )
+1. 먼저 Java7을 지웁니다.
+  ```
+yum remove java
+```
+  - 진짜로 잘 지워졌는지 확인해 보겠습니다.  
 
+      ![CentOS Homepage](https://github.com/icysword/Study/wiki/Linux/CentOS/image/CentOS.java.02.png)
 
+1. Java Homepage(<http://java.sun.com>) 에서 Java 8 버전을 다운로드 받습니다.
 
-#### 2. `Get CentOS Now` 를 눌러서 다음 page로 이동합니다.
+  ![CentOS Homepage](https://github.com/icysword/Study/wiki/Linux/CentOS/image/CentOS.java.03.png)
 
-![CentOS Homepage](https://github.com/icysword/Study/wiki/Linux/CentOS/image/CentOS.download.02.png)
+1. 다운로드 받은 file을 압축을 풀고 java란 이름으로 link를 생성합니다.
+  ```
+  cd 다운로드/
+  mv jdk-8u60-linux-x64.tar.gz ~/
+  cd ~
+  tar zxvf jdk-8u60-linux-x64.tar.gz
+  ln -s jdk1.8.0_60 java
+```
+  - `ls -al`명령어로 link가 제대로 생성되었는지 확인합니다.  
 
-위 쪽에 있는 밝은 버튼을 누르면 최신 버전인 7버전 다운로드가 가능하지만, 아직까지 관련 자료나 사용법 등에 대한 안내가 6버전이 많아서 6.7을 다운로드 받는게 좋습니다.
+    ![CentOS Homepage](https://github.com/icysword/Study/wiki/Linux/CentOS/image/CentOS.java.04.png)
 
-#### 3. `More download choices` 를 눌러서 다음 page로 이동합니다.
+1. profile에 Java8 환경설정을 해줍니다.
+  ```
+vi .bash_profile
+```
+  - 아래의 내용들로 추가 및 수정을 합니다.  
+    ```
+export JAVA_HOME=~/java
 
-![CentOS Homepage](https://github.com/icysword/Study/wiki/Linux/CentOS/image/CentOS.download.03.png)
+PATH=$PATH:$HOME/bin:$JAVA_HOME/bin
 
-#### 4. `6.7` 옆에 있는 `x86_64`를 누릅니다.
+export PATH
+```
+  - 바뀐 profile을 실행합니다.  
+    ```
+. .bash_profile
+```
 
-![CentOS Homepage](https://github.com/icysword/Study/wiki/Linux/CentOS/image/CentOS.download.04.png)
+1. 바뀐 java 버전을 확인해 봅니다.  
 
-다운로드 받을수 있는 mirror site 들의 목록이 나옵니다.  
-neowiz, daumkakao, kaist 등 아는 이름들도 있습니다.  
-
-#### 5. 원하는 곳 아무 곳을 눌러서 이동합니다.
-
-![CentOS Homepage](https://github.com/icysword/Study/wiki/Linux/CentOS/image/CentOS.download.05.png)
-
-다운로드 가능한 목록들이 나옵니다.  
-ISO로 바로 다운로드도 가능하고 torrent 파일로도 제공합니다.  
-
-#### 6. `bin` 이미지를 다운로드 받습니다. (LiveCD는 Windows Potable Edition 같이 설치없이 부팅하는 이미지 입니다.)
-
-설치에 대한 안내는 아래 Link에서 확인 가능합니다.
-
-#### [VirtualBox에 CentOS 설치하기](https://github.com/icysword/Study/wiki/Linux.CentOS.VirtualBoxInstall)
+  ![CentOS Homepage](https://github.com/icysword/Study/wiki/Linux/CentOS/image/CentOS.java.05.png)
