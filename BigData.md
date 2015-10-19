@@ -165,7 +165,12 @@ export YARN_CONF_DIR=$HADOOP_HOME/etc/hadoop
 - ssh 인증키를 배포해야 합니다.
 
 ```
-cd .ssh/
+cd ~/hadoop
+mkdir ~/hadoop
+```
+
+```
+cd ~/.ssh/
 scp id_rsa.pub /home/hadoop/.ssh/authorized_keys
 scp id_rsa.pub hadoop@big02:/home/hadoop/.ssh/authorized_keys
 scp id_rsa.pub hadoop@big03:/home/hadoop/.ssh/authorized_keys
