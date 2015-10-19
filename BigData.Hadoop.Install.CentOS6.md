@@ -123,8 +123,8 @@ The key's randomart image is:
   - Link 생성 : `ln -s hadoop-2.6.1 hadoop`
   - `.bash_profile`에 HADOOP_HOME 과 PATH 설정 : `vi .bash_profile`
   ```
-export JAVA_HOME=$HOME/java
-export HADOOP_HOME=$HOME/hadoop
+export JAVA_HOME=~/java
+export HADOOP_HOME=~/hadoop
 
 PATH=$PATH:$HOME/bin:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
 
@@ -143,8 +143,8 @@ export PATH
     - 자세한 사항은 <http://hadoop.apache.org/docs/r2.5.0/hadoop-project-dist/hadoop-common/ClusterSetup.html> 를 참조하세요.
   - hadoop-env.sh 최상단에 추가
   ```
-export JAVA_HOME=/home/hadoop/java
-export HADOOP_HOME=/home/hadoop/hadoop
+export JAVA_HOME=~/java
+export HADOOP_HOME=~/hadoop
 export HADOOP_MAPRED_HOME=$HADOOP_HOME
 export HADOOP_COMMON_HOME=$HADOOP_HOME
 export YARN_HOME=$HADOOP_HOME
@@ -153,8 +153,8 @@ export YARN_CONF_DIR=$HADOOP_HOME/etc/hadoop
 ```
   - yarn-env.sh 최상단에 추가
   ```
-export JAVA_HOME=/home/hadoop/java
-export HADOOP_HOME=/home/hadoop/hadoop
+export JAVA_HOME=~/java
+export HADOOP_HOME=~/hadoop
 export HADOOP_MAPRED_HOME=$HADOOP_HOME
 export HADOOP_COMMON_HOME=$HADOOP_HOME
 export HADOOP_HDFS_HOME=$HADOOP_HOME
@@ -175,14 +175,10 @@ hadoop.slave.3
     <name>fs.default.name</name>
     <value>hdfs://hadoop.master:9000</value>
   </property>
-  <property>
-    <name>hadoop.tmp.dir</name>
-    <value>~/hadoop/hadoop/tmp/</value>
-  </property>
 </configuration>
 ```
   - ~/hadoop/hadoop/tmp 라는 디렉토리 생성
-    - 자세한 사항은 Link 참조 : <http://hadoop.apache.org/docs/r2.5.0/hadoop-project-dist/hadoop-common/core-default.xml>
+    - 자세한 사항은 Link 참조 : <http://hadoop.apache.org/docs/r2.6.1/hadoop-project-dist/hadoop-common/core-default.xml>
   - hdfs-site.xml 의 아래 tag 부분에 추가
   ```XML
 <configuration>
@@ -191,7 +187,7 @@ hadoop.slave.3
     <value>3</value>
   </property>
   <property>
-    <name>dfs.permissions</name>
+    <name>dfs.permissions.enabled</name>
     <value>false</value>
   </property>
   <property>
@@ -204,7 +200,7 @@ hadoop.slave.3
   </property>
 </configuration>
 ```
-    - 참조 : <http://hadoop.apache.org/docs/r2.5.0/hadoop-project-dist/hadoop-hdfs/hdfs-default.xml>
+    - 참조 : <http://hadoop.apache.org/docs/r2.6.1/hadoop-project-dist/hadoop-hdfs/hdfs-default.xml>
   - mapred-site.xml 의 아래 tag 부분에 추가
   ```XML
 <configuration>
@@ -214,7 +210,7 @@ hadoop.slave.3
   </property>
 </configuration>
 ```
-    - 참조 : <http://hadoop.apache.org/docs/r2.5.0/hadoop-mapreduce-client/hadoop-mapreduce-client-core/mapred-default.xml>
+    - 참조 : <http://hadoop.apache.org/docs/r2.6.1/hadoop-mapreduce-client/hadoop-mapreduce-client-core/mapred-default.xml>
   - yarn-site.xml 에 Resource Manager, Node Manager 정보 설정
   ```XML
 <configuration>
@@ -240,7 +236,7 @@ hadoop.slave.3
    </property>
 </configuration>
 ```
-    - 참고 : <http://hadoop.apache.org/docs/r2.5.0/hadoop-yarn/hadoop-yarn-common/yarn-default.xml>
+    - 참고 : <http://hadoop.apache.org/docs/r2.6.1/hadoop-yarn/hadoop-yarn-common/yarn-default.xml>
 
 ---------------
 
@@ -292,6 +288,11 @@ start-all.sh
 - 참고로 다 내리는 것은
 ```
 stop-all.sh
+```
+
+- 참고로 slave 에서 datanode를 실행시키는 명령어는
+```
+hadoop datanode
 ```
 
 - jsp 명령어로 확인
