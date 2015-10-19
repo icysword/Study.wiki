@@ -35,3 +35,49 @@ public:
 };
 ```
 
+- 기본적으로 std::thread를 이용하고, interruption handling에 일부만 구현하면 됩니다.
+- thread 입장에서 뭐가 필요할까요 ?
+  - `나(thread)는 여기서 interrupt 처리를 해도 된다.` 는 바로 그 interruption point가 중요합니다.
+  - 다른 추가 정보 없이 (parameter 없이) 동작하는 함수 `interruption_point()` 을 추가해 보도록 하겠습니다.
+  - thread의 상태를 저장하는 local 변수를 선언하여서 thread가 시작될 때 set 한 다음에 interruption_point() 함수에서 그 값을 제어하도록 구현 하면 됩니다.
+- thread_local flag가 필요하기 때문에 일반적인 std::thread를 그대로 사용할 수 없습니다.
+  - interruptible_thread를 제어하기 위해서는 이 변수가 필수적입니다.
+  - std::thread가 시작되기전에 이 기능이 수행되도록 constuctor로 감싸야 합니다.
+
+```C++
+class interrupt_flag
+{
+public:
+    void set();
+    bool is_set() const;
+};
+
+thread_local interrupt_flag this_thread_interrupt_flag; // #1
+
+class interruptible_thread
+{
+    std::thread internal_thread;
+    interrupt_flag* flag;
+public:
+    template<typename FunctionType>
+    interruptible_thread(FunctionType f)
+    {
+        std::promise<interrupt_flag*> p;               // #2
+        internal_thread = std::thread([f, &p] {        // #3
+                p.set_value(&this_thread_interrupt_flag);
+                f();                                   // #4
+            });
+        flag = p.get_future().get();                   // #5
+    }
+    void interrupt()
+    {
+        if (flag)
+        {
+            flag->set();                               //#6
+        }
+    }
+};
+```
+
+
+
