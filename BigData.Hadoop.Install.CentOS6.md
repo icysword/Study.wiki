@@ -13,7 +13,6 @@
     - 모두 내부망을 사용해야 하니 NAT말고 추가로 Network 카드를 추가해야 합니다.
   - 각각의 이름을 `hadoop.master` , `hadoop.slave.1` , `hadoop.slave.2` , `hadoop.slave.3` 으로 합니다.
 
-
 ### Network 설정
 
 - 이 부분은 아래 설명한 것과 완벽하게 같게 되지는 않습니다.
