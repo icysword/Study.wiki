@@ -147,7 +147,7 @@ hadoop.slave.3
   </property>
   <property>
     <name>hadoop.tmp.dir</name>
-    <value>~/hadoop/hadoop/tmp/</value>
+    <value>~/hadoop/tmp/</value>
   </property>
 </configuration>
 ```  
