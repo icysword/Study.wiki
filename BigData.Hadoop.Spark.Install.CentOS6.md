@@ -1,8 +1,8 @@
 #### Hive 설치
 
-- Hive Download : <http://hive.apache.org>
-- $HOME로 이동 : `mv apache-hive-1.2.1-bin.tar.gz ~`
-- 압축풀기 : `tar zxvf pache-hive-1.2.1-bin.tar.gz`
+- Hive Download : <http://spark.apache.org>
+- $HOME로 이동 : `mv spark-1.5.1-bin-hadoop2.6.tgz ~`
+- 압축풀기 : `tar zxvf spark-1.5.1-bin-hadoop2.6.tgz`
 - link 생성 : `ln -s apache-hive-1.2.1-bin hive`
 - .bash_profile에 경로 추가  
   ```
