@@ -123,7 +123,7 @@ void F()
   - thread를 interrupt하기 위한 최고의 장소중 하나는 thread가 interrupt_point()를 호출하기 위해 실행되고 있지 않는 것을 기다리면서 block된 상태이다.
   - interrupt 방식에 따라 뭔가를 기다리는 수단이 필요합니다. (?)
 
-- std::condition_variable 을 사용한 interruptible_wait (broken version)
+#####Listing 9.10 std::condition_variable 을 사용한 interruptible_wait (broken version)
 
 ```C++
 void interruptible_wait(std::condition_variable& cv, std::uniduq_lock<std::mux>& lk)
@@ -135,4 +135,22 @@ void interruptible_wait(std::condition_variable& cv, std::uniduq_lock<std::mux>&
     interruption_point();
 }
 ```
+
+- interrupt flag 와 condition variable의 관계를 설정하고 해제하는 좋고 간단한 code 입니다.
+  1. interrupt를 check.
+  1. thread의 interrupt_flag와 condition_variable을 연결. #1
+  1. condition_variable을 wait #2
+  1. condition_variable의 연결 해제 #3
+  1. interrupt를 다시 한번 check.
+- condition_variable을 wait하는 동안 interrupt가 발생한 경우라면,
+  - 해당 thread는 condition_variable을 통해서, wait 상태를 깨울 것입니다.
+  - 그래서, interrupt의 확인이 가능합니다.
+- 불행하게도, 이 code는 못씁니다. 2가지 문제가 있습니다.
+  1. `std::condition_variable::wait()`에서 예외발생시 interrupt_flag와의 관계를 해제하지 않고 빠져나오게 됩니다.
+    - destructor와 연결되는 구조를 활용하면 쉽게 고칠 수 있습니다.
+  1. `race condition`(경쟁 조건)이 있습니다.
+    - interrupt_point() 와 wait() 사이에 있을 때 interrupt가 발생한 경우,
+      - condition_variable는 interrupt_flag와의 관계에 대해서는 신경쓰지 않습니다.
+        - 왜냐하면, thread는 wait 상태가 아니기 때문에 condition_variable을 notify 할 수 없습니다.
+
 
