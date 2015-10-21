@@ -79,5 +79,60 @@ public:
 };
 ```
 
+- 실제로 작업을 수행할 f 함수와 local promise 객체 p (#2) 를 감싼 lambda 식이 있습니다. (#3)
+  - lambda식 안에서 promise의 값을 thread_local로 선언된 `this_thread_interrupt_flag` (#1)의 주소로 설정합니다.
+  - 그렇게 set 한 다음에 새로운 thread를 할당하여 공급된 함수의 copy(사본)을 수행합니다. (#4)
+- thread를 수행한 다음에 future와 연관된 promise가 준비되어서 그 결과를 flag라는 멤버변수에 줄때까지 기다립니다. (#5)
+- lambda가 new thread를 수행중이고, 지역변수 p가 dangling reference라도 별 문제는 없습니다.
+  - 왜냐하면 interruptible_thread의 생성자는 p가 더이상 실행하기 전의 new thread가 더이상 참조되지 않을때까지 기다립니다.
+  - 이 구현은 thread의 join , detach 여부에 대해서 고려하지 않습니다.
+  - thread가 종료되거나 detach 되었을 때 flag가 clear 되었는지만 확인하여 dangling pointer를 방지하면 됩니다.
+- interrupt() 함수는 간단합니다.
+  - interrupt flag에 대한 pointer를 가지고 있는 경우, interrupt 시킬 thread에 대해서 flag를 set하면 됩니다. (#6)
 
+#### 9.2.2 Detecting that a thread has been interrupted
+
+- 이제 interruption flag를 설정할 수 있게 되었습니다.
+  - 다음으로는 thread가 실제로 중단되었는지 여부를 확인해 보도록 하겠습니다.
+  - 가장 간단한 방법의 interruption_point() 함수를 사용하도록 하겠습니다.
+    - thread 내의 interrupt되어도 안전한 곳에서 이 함수를 호출합니다.
+    - flag가 설정된 경우라면 thread_interrupted 예외를 throw 하면 됩니다.
+
+```C++
+void interruption_point()
+{
+    if (this_thread_interrupt_flag.is_set())
+        throw thread_interrupted();
+}
+```
+
+사용은 이렇게 하면 됩니다.
+
+```C++
+void F()
+{
+    while(!done)
+    {
+        interruption_point();
+        process_next_item();
+    }
+}
+```
+
+- 이것은 동작하는 code이긴 하지만, 이상적인 방법은 아닙니다.
+  - thread를 interrupt하기 위한 최고의 장소중 하나는 thread가 interrupt_point()를 호출하기 위해 실행되고 있지 않는 것을 기다리면서 block된 상태이다.
+  - interrupt 방식에 따라 뭔가를 기다리는 수단이 필요합니다. (?)
+
+- std::condition_variable 을 사용한 interruptible_wait (broken version)
+
+```C++
+void interruptible_wait(std::condition_variable& cv, std::uniduq_lock<std::mux>& lk)
+{
+    interruption_point();
+    this_thread_interrupt_flag.set_condition_variable(cv);  // #1
+    cv.wait(lk);                                            // #2
+    this_thread_interrupt_falg.clear_condition_variable();  // #3
+    interruption_point();
+}
+```
 
