@@ -149,8 +149,16 @@ void interruptible_wait(std::condition_variable& cv, std::uniduq_lock<std::mux>&
   1. `std::condition_variable::wait()`에서 예외발생시 interrupt_flag와의 관계를 해제하지 않고 빠져나오게 됩니다.
     - destructor와 연결되는 구조를 활용하면 쉽게 고칠 수 있습니다.
   1. `race condition`(경쟁 조건)이 있습니다.
-    - interrupt_point() 와 wait() 사이에 있을 때 interrupt가 발생한 경우,
+    - interrupt_point()와 wait() 사이에 있을 때 interrupt가 발생한 경우,
       - condition_variable는 interrupt_flag와의 관계에 대해서는 신경쓰지 않습니다.
         - 왜냐하면, thread는 wait 상태가 아니기 때문에 condition_variable을 notify 할 수 없습니다.
+    - interrupt_point()와 wait() 사이에서의 interrupt에 대한 notify 방안을 생각해야 합니다.
+      - std::condition_variable의 내부 구현을 살펴보지 않고도 이 문제를 해결하는 방법은 딱 한가지밖에 없습니다.
+        - set_condition_variable() 호출을 보호하는 용도의 mutex를 사용하는 것입니다.
+    - 그런데, 이러면 또다른 문제가 발생합니다.
+      - thread #2를 lock 시킬 다른 thread #1의 수명도 모른체 mutex의 참조를 통과시켜야 합니다. 
+        - thread #1 : interrupt()를 호출하는 thread
+        - thread #2 : interrupt 될 thread
+      - thread #2가 이미 mutex를 lock 한지 그 여부도 모른체 위 작업을 해야 합니다.
 
-
+- This has the potential for deadlock and the potential to access a mutex after it has already been destroyed, so it’s a nonstarter. 부터 할 차례
