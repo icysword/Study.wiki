@@ -8,7 +8,7 @@ Welcome to the Study wiki!
 
 # [Linux](https://github.com/icysword/Study/wiki/Linux)
 
-# [Conferrence](https://githjub.com/icysword/Study/wiki/Conferrence)
+# [Conferrence](https://github.com/icysword/Study/wiki/Conferrence)
 
 ## 커밋
 
